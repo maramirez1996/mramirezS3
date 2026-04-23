@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+             x:Class="mramirezS3.Views.Registro"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="FASE A - GRADO" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#1B3E70" />
+            <Label Text="Formulario de registro" HorizontalOptions="Center" TextColor="Gray" />
+            <Label Text="Complete la siguiente información para realizar su inscripción." HorizontalOptions="Center" FontSize="12" Margin="0,0,0,20" />
+
+            <Frame BorderColor="LightGray" CornerRadius="5" Padding="15" HasShadow="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Datos Personales" Margin="0,-25,0,10" BackgroundColor="White" WidthRequest="110" HorizontalOptions="Start" Padding="5,0" FontSize="12" TextColor="Gray"/>
+
+                    <Grid ColumnDefinitions="120, *, *" RowDefinitions="Auto, Auto, Auto, Auto, Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Identificación:" VerticalOptions="Center" />
+                        <Picker Grid.Row="0" Grid.Column="1" x:Name="pickerTipoId" Title="CÉDULA" Visual="Material">
+                            <Picker.Items>
+                                <x:String>CÉDULA</x:String>
+                                <x:String>PASAPORTE</x:String>
+                            </Picker.Items>
+                        </Picker>
+                        <Entry Grid.Row="0" Grid.Column="2" x:Name="txtNumId" Placeholder="Número" />
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Apellidos:" VerticalOptions="Center" />
+                        <Entry Grid.Row="1" Grid.Column="1" x:Name="txtApellidoP" Placeholder="Paterno" />
+                        <Entry Grid.Row="1" Grid.Column="2" x:Name="txtApellidoM" Placeholder="Materno" />
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Nombres completos:" VerticalOptions="Center" />
+                        <Entry Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" x:Name="txtNombres" />
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="Teléfono personal:" VerticalOptions="Center" />
+                        <Entry Grid.Row="3" Grid.Column="1" x:Name="txtTelefono" Keyboard="Telephone" Placeholder="________" />
+
+                        <Label Grid.Row="4" Grid.Column="0" Text="Correo personal:" VerticalOptions="Center" />
+                        <Entry Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" x:Name="txtCorreo" Keyboard="Email" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Grid ColumnDefinitions="120, *" RowDefinitions="Auto, Auto, Auto" ColumnSpacing="10" RowSpacing="10" Margin="0,20,0,0">
+                <Label Grid.Row="0" Grid.Column="0" Text="Carrera:" VerticalOptions="Center" />
+                <Picker Grid.Row="0" Grid.Column="1" x:Name="pickerCarrera" Title="Seleccione..." />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Modalidad:" VerticalOptions="Center" />
+                <Picker Grid.Row="1" Grid.Column="1" x:Name="pickerModalidad" Title="Seleccione..." />
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Campus:" VerticalOptions="Center" />
+                <Picker Grid.Row="2" Grid.Column="1" x:Name="pickerCampus" Title="Seleccione..." />
+            </Grid>
+
+            <Button Text="Enviar Inscripción" 
+                    Clicked="OnBtnEnviarClicked"
+                    Margin="0,30" 
+                    BorderColor="Gray" 
+                    BorderWidth="1" 
+                    BackgroundColor="White" 
+                    TextColor="Black" 
+                    WidthRequest="200" 
+                    HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
